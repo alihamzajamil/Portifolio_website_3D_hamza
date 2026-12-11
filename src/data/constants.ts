@@ -303,17 +303,17 @@ export const EXPERIENCE: Experience[] = [
   {
     id: 1,
     periods: [
-      { start: "Oct 2026", end: "Present" },
-      { start: "Apr 2022", end: "Dec 2024" },
+      { start: "Sep 2026", end: "Present" },
+      { start: "Mar 2022", end: "Nov 2024" },
     ],
     title: "Freelance Full Stack Developer",
     company: "Self-employed · Remote",
     description: [
-      "Leading the build of an audit, tax and secretarial platform for a Malaysian CA firm.",
-      "Shipped 12+ client projects solo, from the first scoping call to deploy and handover.",
-      "Replaced spreadsheet workflows with dashboards, cutting weekly reporting from 6h to 30m.",
-      "Built admin panels and CMSs so non-technical clients could stop emailing me for edits.",
-      "Ran client infra on Docker, Nginx and Cloudflare at 99.9% uptime with nightly backups.",
+      "Building an approvals, invoicing and reporting platform for a small bookkeeping studio.",
+      "Delivered 10 sample client projects, covering discovery, deployment and handover.",
+      "Moved spreadsheet workflows into dashboards, cutting weekly reporting from 5h to 45m.",
+      "Built editing panels and CMSs so client teams could update their own pages.",
+      "Managed demo infrastructure on Docker, Nginx and Cloudflare with daily backups.",
     ],
     skills: [
       SkillNames.NEXTJS,
@@ -327,15 +327,15 @@ export const EXPERIENCE: Experience[] = [
   },
   {
     id: 2,
-    periods: [{ start: "Dec 2024", end: "Oct 2026" }],
+    periods: [{ start: "Nov 2024", end: "Sep 2026" }],
     title: "Full Stack Developer",
-    company: "OmniNexus Sdn Bhd · Kuala Lumpur",
+    company: "Sampleline Studio · Harbor City",
     description: [
-      "Built an in-browser image editor from scratch and cancelled a $6k/year SaaS plan.",
-      "Scaled the AI job pipeline to 3k+ tasks a day, with retries keeping failures under 1%.",
-      "Cut image load times by 45% with resized variants, AVIF and smarter CDN caching.",
-      "Rewrote slow database queries, taking key dashboards from 4s to under 600ms.",
-      "Shipped 30+ features end-to-end and set up CI with preview deploys for every PR.",
+      "Built an image editor in the browser to replace a $4k/year editing subscription.",
+      "Expanded the example job pipeline to 2k tasks per day and added automatic retries.",
+      "Cut sample image load times by 35% with resized variants, AVIF and CDN caching.",
+      "Tuned database queries and brought the main dashboard from 3s to under 700ms.",
+      "Delivered 24 features and set up CI to publish a preview for every pull request.",
     ],
     skills: [
       SkillNames.NEXTJS,

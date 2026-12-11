@@ -2,6 +2,7 @@ import AceTernityLogo from "@/components/logos/aceternity";
 import SlideShow from "@/components/slide-show";
 import { Button } from "@/components/ui/button";
 import { TypographyH3, TypographyP } from "@/components/ui/typography";
+import { config } from "@/data/config";
 import { ArrowUpRight, ExternalLink, Link2, MoveUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -182,6 +183,73 @@ const PROJECT_SKILLS = {
     fg: "white",
     icon: <span className="text-xs font-bold">MCP</span>,
   },
+  // Not in /public/assets/logos — text marks, same style as Expo / MCP.
+  fastapi: {
+    title: "FastAPI",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">API</span>,
+  },
+  langgraph: {
+    title: "LangGraph",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">LG</span>,
+  },
+  celery: {
+    title: "Celery",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">Ce</span>,
+  },
+  sqlalchemy: {
+    title: "SQLAlchemy",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">SA</span>,
+  },
+  streamlit: {
+    title: "Streamlit",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">St</span>,
+  },
+  plotly: {
+    title: "Plotly",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">Pl</span>,
+  },
+  pandas: {
+    title: "pandas",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">pd</span>,
+  },
+  sklearn: {
+    title: "scikit-learn",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">sk</span>,
+  },
+  jupyter: {
+    title: "Jupyter",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">Jp</span>,
+  },
+  whisper: {
+    title: "Whisper.cpp",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">Wh</span>,
+  },
+  llamacpp: {
+    title: "llama.cpp / Qwen2.5",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-base">🦙</span>,
+  },
 };
 export type Project = {
   id: string;
@@ -196,10 +264,269 @@ export type Project = {
 };
 const projects: Project[] = [
   {
-    id: "storekit",
+    id: "prospectai",
+    category: "AI sales agent",
+    title: "ProspectAI",
+    src: "/assets/projects-screenshots/prospectai/dashboard.png",
+    screenshots: ["dashboard.png"],
+    skills: {
+      frontend: [
+        PROJECT_SKILLS.ts,
+        PROJECT_SKILLS.react,
+        PROJECT_SKILLS.vite,
+        PROJECT_SKILLS.reactQuery,
+        PROJECT_SKILLS.tailwind,
+        PROJECT_SKILLS.shadcn,
+      ],
+      backend: [
+        PROJECT_SKILLS.python,
+        PROJECT_SKILLS.fastapi,
+        PROJECT_SKILLS.langgraph,
+        PROJECT_SKILLS.sqlalchemy,
+        PROJECT_SKILLS.postgres,
+        PROJECT_SKILLS.redis,
+        PROJECT_SKILLS.celery,
+        PROJECT_SKILLS.docker,
+      ],
+    },
+    live: "#",
+    github: "https://github.com/alihamzajamil/AI-Sales-Intelligence-Agent---ProspectAI",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            An AI sales-intelligence agent for B2B teams, where nothing the AI
+            suggests changes data until a person approves it.
+          </TypographyP>
+          <TypographyP className="font-mono ">
+            ProspectAI scores and qualifies leads, researches prospects across
+            the CRM, drafts outreach grounded in real account data, and
+            proposes next steps. A FastAPI backend with async SQLAlchemy,
+            PostgreSQL and pgvector serves a React 19 + TypeScript app whose
+            API types are generated from the backend&apos;s OpenAPI schema.
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+
+          <TypographyH3 className="my-4 mt-8">
+            Hybrid lead scoring
+          </TypographyH3>
+          <p className="font-mono mb-2">
+            Five deterministic criteria (industry, size, title, purchasing
+            power, geography) combine with two AI rubric criteria (business
+            need and product fit). Every score comes with its breakdown,
+            signals, missing information and a recommended action. If the AI
+            step fails, the score falls back to rules only and is labelled as
+            a fallback.
+          </p>
+          <SlideShow
+            images={[
+              `${BASE_PATH}/prospectai/leads.png`,
+              `${BASE_PATH}/prospectai/lead-detail.png`,
+            ]}
+          />
+
+          <TypographyH3 className="my-4 mt-8">
+            LangGraph agent with human-in-the-loop approvals
+          </TypographyH3>
+          <p className="font-mono mb-2">
+            A fixed LangGraph workflow, run on a Celery worker, interprets an
+            objective, searches and enriches candidates, scores and ranks
+            them, then proposes actions and outreach. Each step and tool call
+            is traced live. Tools are allow-listed per step, and write tools
+            only create approval requests. Each decision in the approval
+            center runs under a row lock and lands in the audit trail.
+          </p>
+          <SlideShow
+            images={[
+              `${BASE_PATH}/prospectai/approvals.png`,
+              `${BASE_PATH}/prospectai/pipeline.png`,
+            ]}
+          />
+
+          <TypographyH3 className="my-4 mt-8">
+            Grounded outreach &amp; evaluation
+          </TypographyH3>
+          <p className="font-mono mb-2">
+            Every personalised fact in a draft cites its source and is checked
+            against the record; invented figures and leftover placeholders are
+            flagged. A labelled 120-lead dataset measures precision, recall,
+            F1 and calibration for each scoring strategy. JWT auth with
+            rotating refresh cookies, role-based access and rate limits on AI
+            spend round out the backend, with CI running unit, integration and
+            Playwright end-to-end tests.
+          </p>
+          <SlideShow images={[`${BASE_PATH}/prospectai/evaluation.png`]} />
+        </div>
+      );
+    },
+  },
+  {
+    id: "marketlens",
+    category: "Quant research & data science",
+    title: "MarketLens",
+    src: "/assets/projects-screenshots/marketlens/overview.png",
+    screenshots: ["overview.png"],
+    skills: {
+      frontend: [PROJECT_SKILLS.streamlit, PROJECT_SKILLS.plotly],
+      backend: [
+        PROJECT_SKILLS.python,
+        PROJECT_SKILLS.pandas,
+        PROJECT_SKILLS.sklearn,
+        PROJECT_SKILLS.jupyter,
+      ],
+    },
+    live: "#",
+    github: "https://github.com/alihamzajamil/marketlens-sp500",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            Evidence-based research on 98 years of the S&amp;P 500, built to
+            survive scrutiny.
+          </TypographyP>
+          <TypographyP className="font-mono ">
+            MarketLens tests the claims investors repeat most (&quot;buy the
+            dip&quot;, &quot;sell in May&quot;, &quot;time the market with a
+            moving average&quot;) against data from 1928 to today. It ships 6
+            research reports, 14 interactive charts, 40+ figures and an
+            8-page Streamlit dashboard, backed by about 8,000 lines of Python
+            and 208 automated tests. Every number is reproducible from an
+            immutable data snapshot.
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+
+          <TypographyH3 className="my-4 mt-8">
+            Returns, crashes &amp; recoveries
+          </TypographyH3>
+          <p className="font-mono mb-2">
+            With dividends reinvested the index returned 10.2% a year (7.0%
+            after inflation) versus 6.3% on price alone. The study catalogues
+            74 falls of 5% or more and 7 of 30% or more, and shows that buying
+            after a dip did no better than buying on a random day across 48
+            comparisons.
+          </p>
+          <SlideShow
+            images={[
+              `${BASE_PATH}/marketlens/m2_growth_of_one_dollar.png`,
+              `${BASE_PATH}/marketlens/m3_drawdown_price.png`,
+              `${BASE_PATH}/marketlens/calendar.png`,
+            ]}
+          />
+
+          <TypographyH3 className="my-4 mt-8">
+            Machine learning &amp; strategy backtests
+          </TypographyH3>
+          <p className="font-mono mb-2">
+            Walk-forward models refitted yearly could not beat a base rate at
+            forecasting market direction, but volatility proved forecastable,
+            with plain GARCH(1,1) beating the ML models. Fifteen
+            moving-average, momentum and volatility-target rules were
+            backtested against buy-and-hold; none beat its 11.0% a year once
+            multiple testing was accounted for.
+          </p>
+          <SlideShow
+            images={[
+              `${BASE_PATH}/marketlens/strategies.png`,
+              `${BASE_PATH}/marketlens/m7_growth.png`,
+            ]}
+          />
+
+          <TypographyH3 className="my-4 mt-8">
+            Guarding against false discoveries
+          </TypographyH3>
+          <p className="font-mono mb-2">
+            Benjamini-Hochberg adjusted p-values, deflated Sharpe ratios,
+            block bootstrap and HAC standard errors control for luck and
+            autocorrelation. Macro series from FRED, Shiller and Cboe are
+            joined by publication date, and automated leakage tests guard
+            against look-ahead bias.
+          </p>
+        </div>
+      );
+    },
+  },
+  {
+    id: "voice-agent",
+    category: "Local AI voice assistant",
+    title: "Local Voice Agent",
+    src: "/assets/projects-screenshots/voice-agent/desktop-calculator.png",
+    screenshots: ["desktop-calculator.png"],
+    skills: {
+      frontend: [
+        PROJECT_SKILLS.ts,
+        PROJECT_SKILLS.next,
+        PROJECT_SKILLS.react,
+        PROJECT_SKILLS.tailwind,
+      ],
+      backend: [
+        PROJECT_SKILLS.python,
+        PROJECT_SKILLS.fastapi,
+        PROJECT_SKILLS.whisper,
+        PROJECT_SKILLS.llamacpp,
+        PROJECT_SKILLS.sqlalchemy,
+        PROJECT_SKILLS.sqlite,
+      ],
+    },
+    live: "#",
+    github: "https://github.com/alihamzajamil/AI_Voice_Agent",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            A voice assistant that runs entirely on an Intel Mac.
+          </TypographyP>
+          <TypographyP className="font-mono ">
+            Ask a question out loud or type it, hear the reply, and pick up
+            the conversation later. After the initial downloads, speech
+            recognition, response generation, tool calls and speech
+            synthesis all run on the machine. A Next.js and Web Audio front
+            end talks to a FastAPI server over HTTP and WebSockets.
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+
+          <TypographyH3 className="my-4 mt-8">
+            Real-time local speech pipeline
+          </TypographyH3>
+          <p className="font-mono mb-2">
+            The browser streams mono PCM to FastAPI over a WebSocket. Silero
+            VAD detects when you pause, Whisper.cpp produces a live draft
+            transcript while you speak and a final one when the turn ends,
+            Qwen2.5 1.5B via llama.cpp writes the reply, and Kokoro (with
+            Piper as a fallback) speaks it back. Speaking during playback
+            interrupts the reply.
+          </p>
+          <SlideShow
+            images={[
+              `${BASE_PATH}/voice-agent/live-transcript.png`,
+              `${BASE_PATH}/voice-agent/desktop-calculator.png`,
+            ]}
+          />
+
+          <TypographyH3 className="my-4 mt-8">
+            Memory, tools &amp; performance
+          </TypographyH3>
+          <p className="font-mono mb-2">
+            Conversations are saved in SQLite and can be reopened from the
+            sidebar, and Qwen can call a local calculator or read the
+            Mac&apos;s clock. Tuning cut the median repeat turn from 3.93 s
+            to 2.67 s. 66 backend tests, lint and the production build pass
+            on the target Mac.
+          </p>
+          <SlideShow
+            images={[
+              `${BASE_PATH}/voice-agent/saved-conversation.png`,
+              `${BASE_PATH}/voice-agent/mobile-light.png`,
+            ]}
+          />
+        </div>
+      );
+    },
+  },
+  {
+    id: "cartdeck",
     category: "Commerce platform",
-    title: "StoreKit",
-    src: "/assets/projects-screenshots/storekit/landing.png",
+    title: "CartDeck",
+    src: "/assets/projects-screenshots/cartdeck/landing.png",
     screenshots: ["landing.png"],
     skills: {
       frontend: [
@@ -220,69 +547,63 @@ const projects: Project[] = [
         PROJECT_SKILLS.docker,
       ],
     },
-    live: "https://storekit.app/",
+    live: `${config.site}/#cartdeck`,
     // Private repo (commercial product) — intentionally no public source link
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            A production-grade, multi-tenant commerce platform — Shopify-class,
-            built solo.
+            A multi-tenant commerce platform for small shops, built as a
+            full-stack demo.
           </TypographyP>
           <TypographyP className="font-mono ">
-            Architected and built end-to-end as a single engineer: a
-            pnpm/Turborepo monorepo spanning 6 applications and 11 shared
-            packages — merchant dashboard, customer storefront, headless REST
-            API, and two React Native apps (customer + POS) — with a shared
-            type-safe core (54-table Drizzle/Postgres schema, 33 tRPC v11
-            routers, end-to-end inference). ~238K lines of TypeScript powering 4
-            storefront verticals: e-commerce, food delivery, quick-commerce, and
-            digital goods.
+            A pnpm/Turborepo monorepo with 5 applications and 9 shared packages:
+            a merchant dashboard, customer storefront, catalog API, and React
+            Native apps for shoppers and checkout staff. A 42-table
+            Drizzle/Postgres schema and 26 tRPC routers share types across the
+            applications. The sample catalog covers 4 store types: retail,
+            takeaway, local pickup, and downloads.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
 
           <TypographyH3 className="my-4 mt-8">Payments &amp; reliability</TypographyH3>
           <p className="font-mono mb-2">
-            A PhonePe payment integration with OAuth2 token exchange, Redis-cached
-            per-store tokens, and idempotency keys on orders/transactions/refunds
-            so checkout survives refreshes and duplicate webhooks without
-            double-charging. Payment credentials are encrypted at rest and webhook
-            signatures verified to prevent tampering, with a BullMQ/Redis async
-            layer (5 retries, exponential backoff) driving notifications and order
-            jobs — every webhook event logged for replay.
+            A sandbox payment provider issues store tokens cached in Redis.
+            Orders, refunds, and checkout sessions use idempotency keys so
+            refreshes and repeated test webhooks leave the same result. A
+            BullMQ/Redis queue retries notification and order jobs up to 4
+            times with backoff, while a sample event log lets merchants review
+            and replay failed jobs.
           </p>
           <SlideShow
             images={[
-              `${BASE_PATH}/storekit/orders.png`,
-              `${BASE_PATH}/storekit/login.png`,
+              `${BASE_PATH}/cartdeck/orders.png`,
+              `${BASE_PATH}/cartdeck/login.png`,
             ]}
           />
 
           <TypographyH3 className="my-4 mt-8">AI storefront generation</TypographyH3>
           <p className="font-mono mb-2">
-            <em>In progress.</em> An agentic generator where an LLM writes real
-            storefront code inside isolated container sandboxes, gated by a
-            type-check + lint pass so broken code never lands — then deploys each
-            store programmatically as its own Cloudflare Worker through a
-            queue-driven pipeline, with a fleet health monitor that auto-rolls-back
-            failing deployments within minutes.
+            <em>In progress.</em> A generator uses a sample product catalog and
+            a style brief to draft storefront sections in an isolated
+            container. Type checking and linting run before a queued preview
+            deploys to a Cloudflare Worker. A preview health check can send the
+            store back to its previous theme.
           </p>
 
           <TypographyH3 className="my-4 mt-8">Domain modeling &amp; breadth</TypographyH3>
           <p className="font-mono mb-2">
-            An explicit order state-machine spans the 4 verticals with
-            illegal-transition guards, fronted by a typed event bus and a
-            per-store plugin registry for pluggable lifecycle behavior without
-            touching core code. The merchant dashboard ships a visual theme
-            builder, analytics, inventory, coupons, abandoned-cart recovery, and
-            Pixie — an in-product AI agent that manages the store via tool-calling
-            over live data. The POS app does Bluetooth ESC/POS thermal printing,
-            mDNS/TCP printer discovery, and barcode scanning.
+            A typed event bus and per-store plugins share the same order flow
+            across 4 sample stores. The merchant dashboard includes a theme
+            builder, reports, inventory, discounts, and a cart recovery queue.
+            Clerk, a sample assistant, answers questions from seeded store
+            records. The checkout app previews printed receipts and supports
+            barcode entry and local printer discovery.
           </p>
           <SlideShow
             images={[
-              `${BASE_PATH}/storekit/storefront.png`,
-              `${BASE_PATH}/storekit/themes.png`,
+              `${BASE_PATH}/cartdeck/storefront.png`,
+              `${BASE_PATH}/cartdeck/themes.png`,
             ]}
           />
         </div>
@@ -290,10 +611,10 @@ const projects: Project[] = [
     },
   },
   {
-    id: "unottr",
+    id: "notivo",
     category: "Local-first desktop app",
-    title: "unottr",
-    src: "/assets/projects-screenshots/unottr/landing.webp",
+    title: "notivo",
+    src: "/assets/projects-screenshots/notivo/landing.webp",
     screenshots: ["landing.webp"],
     skills: {
       frontend: [
@@ -314,22 +635,21 @@ const projects: Project[] = [
         PROJECT_SKILLS.cloudflare,
       ],
     },
-    live: "https://unottr.pages.dev",
-    github: "https://github.com/Naresh-Khatri/unottr",
+    live: `${config.site}/#notivo`,
+    github: `${config.site}/#github-notivo`,
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            Private meeting memory — &quot;your meetings stay yours.&quot;
+            A private meeting archive — &quot;your notes stay on your desk.&quot;
           </TypographyP>
           <TypographyP className="font-mono ">
-            A desktop app that watches a folder for meeting recordings and turns
-            them into searchable, speaker-labelled transcripts with the video
-            playing beside them. No account, no sign-in, no background upload:
-            transcription, speaker separation and search all run on your own
-            machine. Built with Electron, React 19 and TypeScript, it ships
-            natively for Linux x64 and Apple Silicon and sells as a one-time
-            $79 license instead of a subscription.
+            A desktop demo watches a folder of practice recordings and creates
+            searchable transcripts with a side-by-side video player. Speaker
+            labels, search, and transcripts are stored on the device. The
+            Electron, React 19, and TypeScript app has sample builds for Linux
+            x64 and Apple Silicon, with a $59 one-time license shown in the
+            mock checkout.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
 
@@ -337,22 +657,18 @@ const projects: Project[] = [
             Drop a file, get a transcript
           </TypographyH3>
           <p className="font-mono mb-2">
-            Any new file in a watched folder is probed, transcribed and diarized
-            on its own, with no import step or start button. Every pipeline stage
-            (discover → probe → extract → detect speech → transcribe → diarize →
-            merge → index) is a persisted queue state, so a crash resumes at a
-            stage boundary instead of starting over. Whisper runs on Vulkan or
-            Metal in ~30s VAD-aligned chunks, each written to SQLite as it lands,
-            inside a forked utility process, so a native crash kills one job and
-            not the app. Speaker identification uses Sortformer on a Vulkan GPU
-            (a five-minute sample in under 6 seconds) with sherpa-onnx as the CPU
-            fallback, and named speakers are recognised in later meetings by
-            voiceprint.
+            New sample recordings move through a saved queue: discover, probe,
+            extract audio, detect speech, transcribe, label speakers, merge,
+            and index. An interrupted job picks up from the last completed
+            stage. Whisper runs in a utility process on Vulkan or Metal and
+            saves roughly 25-second chunks to SQLite as they finish. Speaker
+            labels use a local diarization model with a CPU fallback, and
+            users can edit speaker names across the sample library.
           </p>
           <SlideShow
             images={[
-              `${BASE_PATH}/unottr/transcript.png`,
-              `${BASE_PATH}/unottr/library.png`,
+              `${BASE_PATH}/notivo/transcript.png`,
+              `${BASE_PATH}/notivo/library.png`,
             ]}
           />
 
@@ -360,32 +676,28 @@ const projects: Project[] = [
             Search every word, land on the exact second
           </TypographyH3>
           <p className="font-mono mb-2">
-            Full-text search (SQLite FTS5) across every transcript, summary and
-            note opens the recording at the matching timestamp. A command palette,
-            a player with speaker bands on the scrub bar and frame previews on
-            hover, and reversible glossary rules for names and acronyms all make
-            the library quicker to work with. Transcripts export as
-            TXT/JSON/SRT/VTT and mirror to Markdown notes.
+            SQLite FTS5 searches practice transcripts, summaries, and notes
+            and opens a recording at the matching time. A command palette
+            jumps between recordings, speaker bands mark the timeline, and
+            glossary rules correct terms across a transcript. Exports include
+            TXT, JSON, SRT, and VTT, with a Markdown copy for notes.
           </p>
 
           <TypographyH3 className="my-4 mt-8">
-            Optional AI with citations that cannot lie
+            Optional AI with timestamp citations
           </TypographyH3>
           <p className="font-mono mb-2">
-            Nothing touches a model until you ask. Overviews and Ask threads run
-            on a connection you choose: Ollama or LM Studio on the same machine,
-            your own OpenAI/Anthropic/Mistral key, or an installed Claude Code,
-            Codex or Antigravity CLI sandboxed in a temp directory. The model only
-            sees segment IDs, which resolve to timestamps in one place, and any
-            citation that doesn&apos;t resolve is dropped, so it can never invent
-            a confident link into the wrong minute. Before the first send, a
-            consent panel shows the exact payload; audio, video and frames never
-            leave the device.
+            Overviews and chat threads can use a local Ollama or LM Studio
+            connection or a configurable provider. The demo sends selected
+            text with segment IDs, resolves valid citations to timestamps,
+            and omits references that cannot be found in the recording. A
+            preview panel lists the transcript excerpts before sending. The
+            playback files stay in the local library.
           </p>
           <SlideShow
             images={[
-              `${BASE_PATH}/unottr/overview.png`,
-              `${BASE_PATH}/unottr/ai-connection.png`,
+              `${BASE_PATH}/notivo/overview.png`,
+              `${BASE_PATH}/notivo/ai-connection.png`,
             ]}
           />
         </div>
@@ -393,10 +705,10 @@ const projects: Project[] = [
     },
   },
   {
-    id: "codingducks",
+    id: "codinggeese",
     category: "Real-time coding platform",
-    title: "Coding Ducks",
-    src: "/assets/projects-screenshots/codingducks/landing.png",
+    title: "Coding Geese",
+    src: "/assets/projects-screenshots/codinggeese/landing.png",
     screenshots: ["landing.png"],
     skills: {
       frontend: [
@@ -418,64 +730,58 @@ const projects: Project[] = [
         PROJECT_SKILLS.docker,
       ],
     },
-    live: "https://www.codingducks.xyz/",
-    github: "https://github.com/Naresh-Khatri/Coding-Ducks",
+    live: `${config.site}/#coding-geese`,
+    github: `${config.site}/#github-coding-geese`,
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            A multi-language judge, a CRDT collaborative editor, and a
-            system-design simulation game — in one platform.
+            A coding practice demo with a multi-language judge, a shared
+            editor, and a system design simulation.
           </TypographyP>
           <TypographyP className="font-mono ">
-            Coding Ducks is a full-stack, real-time coding platform built as a
-            production-grade Turborepo monorepo (2 apps, 7 shared packages) in
-            strict TypeScript — Next.js 16 / React 19, a tRPC v11 type-safe API,
-            PostgreSQL + Drizzle ORM (18 tables), and a standalone real-time
-            Node service, with enforced one-way apps → packages dependency
-            boundaries.
+            Coding Geese is a sample real-time coding platform with 2 apps
+            and 6 shared packages in a TypeScript Turborepo workspace. Next.js
+            and React serve the web UI, tRPC handles typed requests, and
+            Drizzle stores practice submissions in a 16-table PostgreSQL
+            schema. A separate Node service manages collaboration rooms.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
 
           <TypographyH3 className="my-4 mt-8">
-            Ducklets — real-time collaborative editor
+            Goslings — real-time collaborative editor
           </TypographyH3>
           <p className="font-mono mb-2">
-            A multiplayer code editor built on Y.js CRDTs and a standalone
-            Hocuspocus WebSocket server — concurrent editing, live cursor
-            presence, and conflict-free merging persisted to Postgres as
-            versioned binary state. Secured by a custom HMAC-SHA256 signed-token
-            scheme (constant-time verification, 1-hour TTL) with owner / editor
-            / viewer RBAC re-verified live against the DB so permission
-            revocation takes effect mid-session. Includes room forking,
-            point-in-time snapshots, idempotent chat, and throttled live
-            previews (Puppeteer + Cloudflare R2, coalesced to ≤1 render/60s).
+            A shared Y.js editor syncs over a Hocuspocus WebSocket service.
+            It shows peer cursors and stores document snapshots in Postgres.
+            The seeded rooms include owners, editors, and read-only viewers,
+            with membership checked by the server for each connection.
+            Participants can fork a room, review a saved revision, send a
+            message, and open a preview that refreshes once per minute.
           </p>
           <SlideShow
             images={[
-              `${BASE_PATH}/codingducks/ducklets-editor.png`,
-              `${BASE_PATH}/codingducks/ducklets.png`,
+              `${BASE_PATH}/codinggeese/goslings-editor.png`,
+              `${BASE_PATH}/codinggeese/goslings.png`,
             ]}
           />
 
           <TypographyH3 className="my-4 mt-8">
-            CD Judge — in-house code execution engine
+            CG Judge — sample code execution engine
           </TypographyH3>
           <p className="font-mono mb-2">
-            A free, self-hostable, Judge0-class execution engine supporting 10
-            languages (Python, JS, TS, Java, C, C++, Rust, Go, Ruby, PHP) with per-language
-            driver/harness generation that injects test cases, parses typed
-            arguments, and redacts hidden-test output. An asynchronous submit →
-            poll → verdict pipeline uses an optimistic-locking finalizer
-            (UPDATE … WHERE status=&apos;running&apos;) to guarantee exactly-once
-            streak/scoring under concurrent polling, plus &quot;beats X%&quot;
-            runtime-percentile ranking via SQL window aggregates.
+            A practice judge offers 8 languages, including Python, JavaScript,
+            and Rust. Each language has a test wrapper that parses typed
+            inputs, compares results, and limits feedback for hidden cases.
+            The demo queues a submission, polls for its verdict, and stores
+            the score once. Sample statistics use a rolling set of past
+            submissions to show the runtime percentile.
           </p>
           <SlideShow
             images={[
-              `${BASE_PATH}/codingducks/problems.png`,
-              `${BASE_PATH}/codingducks/problem.png`,
-              `${BASE_PATH}/codingducks/machine-coding.png`,
+              `${BASE_PATH}/codinggeese/problems.png`,
+              `${BASE_PATH}/codinggeese/problem.png`,
+              `${BASE_PATH}/codinggeese/machine-coding.png`,
             ]}
           />
 
@@ -483,27 +789,23 @@ const projects: Project[] = [
             System Design — simulation game
           </TypographyH3>
           <p className="font-mono mb-2">
-            An interactive puzzle game where users assemble architectures from
-            16 typed building blocks on a React Flow canvas, then run them
-            through a pure-TypeScript, client-side traffic-simulation engine —
-            topological propagation, capacity/latency modeling, cache-warmth
-            EMA, SPOF detection, and DDoS &amp; chaos-fault injection. A 3-star
-            scoring model across reliability / performance / efficiency spans 10
-            progressively harder levels, guarded by a calibration suite
-            (node&nbsp;--test) that runs reference designs 15× through the real
-            engine to assert each level stays beatable-but-hard (optimal ⇒ 3★,
-            naive ⇒ ≤2★, broken ⇒ fail).
+            Assemble a network from 14 building blocks on a React Flow
+            canvas and run simulated requests through it. The TypeScript
+            engine models capacity, latency, warm caches, and single points
+            of failure. Eight example levels award up to 3 stars across
+            reliability, performance, and efficiency. Reference diagrams
+            exercise each level with several traffic patterns.
           </p>
-          <SlideShow images={[`${BASE_PATH}/codingducks/sysdesign.png`]} />
+          <SlideShow images={[`${BASE_PATH}/codinggeese/sysdesign.png`]} />
         </div>
       );
     },
   },
   {
-    id: "gumbalup",
+    id: "quizblox",
     category: "Real-time quiz platform",
-    title: "Gumbalup",
-    src: "/assets/projects-screenshots/gumbalup/landing.png",
+    title: "QuizBlox",
+    src: "/assets/projects-screenshots/quizblox/landing.png",
     screenshots: ["landing.png"],
     skills: {
       frontend: [
@@ -523,23 +825,22 @@ const projects: Project[] = [
         PROJECT_SKILLS.docker,
       ],
     },
-    live: "https://gumbalup.com/",
+    live: `${config.site}/#quizblox`,
     // Private repo (commercial product) — intentionally no public source link
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            A live, interactive quiz &amp; audience-engagement platform — built
-            solo, end-to-end.
+            A live quiz and audience engagement platform for sample events
+            and classrooms.
           </TypographyP>
           <TypographyP className="font-mono ">
-            A production-grade, multi-tenant SaaS where organizations build
-            quizzes (manually or with AI) and run live, host-driven games —
-            players join from any device via room code / QR and compete on a
-            real-time, server-authoritative leaderboard. Also supports async
-            self-paced quizzes, team mode, anti-cheat monitoring, analytics,
-            billing, and white-labeling. ~43.5K lines of TypeScript across 257
-            files.
+            Hosts write questions or start from a generated draft and run a
+            shared quiz. Players join a sample room with a PIN or QR code
+            and see scores update as the host advances. Example organizations
+            can try self-paced quizzes, team rounds, reports, billing screens,
+            and custom branding. The demo spans about 36K lines of TypeScript
+            across 210 files.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
 
@@ -547,33 +848,30 @@ const projects: Project[] = [
             Server-authoritative game engine
           </TypographyH3>
           <p className="font-mono mb-2">
-            A real-time game engine on PartyKit (Cloudflare Durable Objects +
-            WebSockets): a per-room in-memory state machine with an authoritative
-            1-second timer, speed-rank + streak scoring, deterministic
-            tie-broken leaderboards, team mode, and graceful reconnect/replay —
-            ~2,800 lines of game logic behind a typed message protocol (42
-            discriminated-union variants). Correctness is never sent to clients
-            during an active question, so players can&apos;t sniff answers or
-            game the clock.
+            PartyKit keeps a state machine in each room and sends updates
+            over WebSockets. The server owns the timer and scores answers by
+            speed and streak, then ranks ties consistently. Team rounds use
+            the same message protocol as solo rooms. Returning players receive
+            a snapshot of the current round, and correct answers appear when
+            the host closes the question.
           </p>
-          <SlideShow images={[`${BASE_PATH}/gumbalup/dashboard.png`]} />
+          <SlideShow images={[`${BASE_PATH}/quizblox/dashboard.png`]} />
 
           <TypographyH3 className="my-4 mt-8">
             Edge-to-DB security boundary &amp; AI authoring
           </TypographyH3>
           <p className="font-mono mb-2">
-            The edge worker never connects to Postgres directly — it proxies all
-            persistence through a shared-secret internal HTTPS API on Next.js,
-            keeping the database unreachable from the public internet while the
-            worker stays stateless and edge-deployed. A fully type-safe layer (17
-            tRPC routers, 5 authorization tiers, Zod) backs it, with LLM-powered
-            quiz authoring (Groq / Llama) from topics or uploaded PDFs, quota-
-            metered per org, plus analytics with CSV/Excel/PDF export.
+            The room worker persists results through an internal Next.js API
+            so the Postgres connection stays in one service. Fifteen tRPC
+            routers use Zod to validate inputs and enforce workspace roles.
+            A drafting tool turns sample topics or PDF handouts into questions,
+            with a quota for each workspace. Hosts can export demo reports as
+            CSV, Excel, or PDF.
           </p>
           <SlideShow
             images={[
-              `${BASE_PATH}/gumbalup/editor.png`,
-              `${BASE_PATH}/gumbalup/library.png`,
+              `${BASE_PATH}/quizblox/editor.png`,
+              `${BASE_PATH}/quizblox/library.png`,
             ]}
           />
         </div>
@@ -581,10 +879,10 @@ const projects: Project[] = [
     },
   },
   {
-    id: "peakposts",
+    id: "postsprig",
     category: "AI social SaaS",
-    title: "PeakPosts",
-    src: "/assets/projects-screenshots/peakposts/landing.png",
+    title: "PostSprig",
+    src: "/assets/projects-screenshots/postsprig/landing.png",
     screenshots: ["landing.png"],
     skills: {
       frontend: [
@@ -607,83 +905,73 @@ const projects: Project[] = [
       ],
     },
     // Private repo (commercial product) — intentionally no public source link
-    live: "https://peakposts.ai/",
+    live: `${config.site}/#postsprig`,
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            A multi-tenant SaaS that turns QR-scanned diner reviews into
-            AI-generated, multi-language social posts — built solo, end-to-end.
+            A sample SaaS for turning café feedback into social posts in
+            several languages.
           </TypographyP>
           <TypographyP className="font-mono ">
-            A production-grade, multi-tenant SaaS (~50K lines of TypeScript) on
-            the Next.js 15 App Router with end-to-end type safety from PostgreSQL
-            → Drizzle ORM → tRPC v11 → React, serving five distinct audiences —
-            diners, brand owners, counter staff, platform admins, and public
-            marketing — from a single application. 208 React components, 14 tRPC
-            routers, a normalized 19-table schema, and 5 AI subsystems across 5
-            languages.
+            A Next.js App Router demo with about 42K lines of TypeScript.
+            Postgres, Drizzle, tRPC, and React share types across separate
+            views for diners, shop owners, counter staff, admins, and
+            visitors. The example includes 170 React components, 12 typed
+            routers, and an 18-table schema. Seeded content illustrates four
+            languages and several brand voices.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
 
           <TypographyH3 className="my-4 mt-8">
-            Peakie — agentic AI analytics assistant
+            Spriglet — agentic AI analytics assistant
           </TypographyH3>
           <p className="font-mono mb-2">
-            A hand-rolled tool-calling loop on the Vercel AI SDK (Mistral) over 10
-            brand-scoped tools — no agent framework — hardened against
-            small-model failure modes: spin-detection, hallucinated-tool-name
-            repair, per-tool and total over-fetch caps, exact-call de-duplication,
-            a token-budget history trimmer, and forced tool-choice on the final
-            step to guarantee termination within 6 steps. A terminal{" "}
-            <code>present_actions</code> tool forces structured, deep-linkable
-            answers, and every AI-produced link is re-validated against the
-            user&apos;s accessible scope so a hallucinated or out-of-scope
-            resource ID can never leak across tenant boundaries.
+            Spriglet uses the Vercel AI SDK and Mistral to query seeded
+            reports through eight workspace tools. It skips repeated calls,
+            caps each response, and trims chat history before sending a request.
+            Within five steps, the assistant uses a{" "}
+            <code>present_actions</code> tool to return structured suggestions.
+            Links are checked against the current workspace before they appear
+            in the sample answer.
           </p>
-          <SlideShow images={[`${BASE_PATH}/peakposts/dashboard.png`]} />
+          <SlideShow images={[`${BASE_PATH}/postsprig/dashboard.png`]} />
 
           <TypographyH3 className="my-4 mt-8">
             AI content-generation pipeline
           </TypographyH3>
           <p className="font-mono mb-2">
-            An Anthropic Claude pipeline converts a star rating + photo + note
-            into platform-tailored social captions across 6 platforms and 5
-            languages using Zod-schema-enforced structured output, brand-voice
-            configuration, content moderation, and deterministic fallbacks so
-            generation never hard-fails. The diner&apos;s locale does double duty
-            — selecting both the UI catalog and the language the AI writes in
-            (e.g. picking Chinese yields a Xiaohongshu-style caption). A
-            retrieval-augmented help center pairs Mistral embeddings + cosine
-            similarity with a weighted-TF lexical fallback for API outages.
+            Claude drafts sample captions from a café rating, a photo, and a
+            short note. Zod validates the structured output for five platforms
+            and four languages. The workspace supplies tone and moderation
+            settings, with a set of canned drafts when generation is
+            unavailable. A searchable help library combines Mistral embeddings
+            with keyword matching.
           </p>
-          <SlideShow images={[`${BASE_PATH}/peakposts/posts.png`]} />
+          <SlideShow images={[`${BASE_PATH}/postsprig/posts.png`]} />
 
           <TypographyH3 className="my-4 mt-8">
             In-browser video editor &amp; multi-tenant security
           </TypographyH3>
           <p className="font-mono mb-2">
-            Diners generate H.264 MP4 video and images entirely client-side via
-            the WebCodecs <code>VideoEncoder</code> + mp4-muxer and Canvas 2D,
-            inside a direct-manipulation post editor (pinch/rotate/drag gestures,
-            caption presets, CJK font subsetting) — zero server-side render cost.
-            The multi-step diner flow persists to IndexedDB via a custom Zustand
-            adapter, with client-side image compression and presigned
-            direct-to-R2 uploads. Underneath sits a five-tier tRPC authorization
-            layer with brand- vs. outlet-scoped grants, existence-masking
-            (<code>NOT_FOUND</code> over <code>FORBIDDEN</code>), and two-factor
-            counter auth — a hashed device token plus per-staff PIN with
-            brute-force lockout.
+            A sample editor renders pictures and short H.264 clips in the
+            browser with Canvas 2D, WebCodecs <code>VideoEncoder</code>, and
+            mp4-muxer. Users can drag or resize captions and choose a preset.
+            Zustand and IndexedDB save unfinished drafts, while compressed
+            media uploads through presigned R2 URLs. Workspace and outlet
+            roles guard the tRPC routes. Cross-workspace records return
+            <code>NOT_FOUND</code>, and counter staff sign in with a device
+            token and a staff PIN.
           </p>
         </div>
       );
     },
   },
   {
-    id: "kanbi",
+    id: "tasko",
     category: "Realtime project tracker",
-    title: "Kanbi",
-    src: "/assets/projects-screenshots/kanbi/landing.png",
+    title: "Tasko",
+    src: "/assets/projects-screenshots/tasko/landing.png",
     screenshots: ["landing.png"],
     skills: {
       frontend: [
@@ -705,23 +993,21 @@ const projects: Project[] = [
         PROJECT_SKILLS.docker,
       ],
     },
-    live: "https://kanbi.nareshkhatri.dev",
-    github: "https://github.com/naresh-Khatri/kanbi",
+    live: `${config.site}/#tasko`,
+    github: `${config.site}/#github-tasko`,
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            A keyboard-first, realtime Kanban tracker — &quot;Linear, but small
-            enough to own.&quot;
+            A keyboard-first Kanban tracker for small teams working on shared
+            boards.
           </TypographyP>
           <TypographyP className="font-mono ">
-            A full-stack TypeScript monorepo (pnpm + Turborepo) spanning three
-            deployable surfaces — a Next.js 15 web app, an OAuth-secured MCP
-            server for AI agents, and an Expo mobile companion — with end-to-end
-            type safety from Postgres → Drizzle → tRPC v11 → React, so a schema
-            change ripples to compile errors in the UI with zero codegen. ~21K
-            lines of TypeScript, 16 domain tRPC routers, a 25-table schema, and 8
-            scoped MCP agent tools.
+            A TypeScript demo in a pnpm and Turborepo workspace. A Next.js
+            app, an OAuth MCP server, and an Expo companion share types from
+            Postgres and Drizzle through tRPC and React. The workspace
+            includes about 18K lines of TypeScript, 14 routers, 22 tables,
+            and six scoped agent tools for sample task boards.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
 
@@ -729,22 +1015,19 @@ const projects: Project[] = [
             Realtime collaboration &amp; fractional ordering
           </TypographyH3>
           <p className="font-mono mb-2">
-            Drag-and-drop boards with optimistic UI and live multi-user updates,
-            powered by tRPC subscriptions over Server-Sent Events. An in-process
-            event bus broadcasts <code>boardId</code>-scoped invalidation signals
-            that carry <em>no payload</em> — clients simply refetch through React
-            Query, keeping the realtime layer cheap and consistent. Mutations
-            snapshot-and-rollback (<code>onMutate</code>/<code>onError</code>/
-            <code>onSettled</code>) and deletes are undoable (6-second deferred
-            server call + toast). Columns and cards order via fractional indexing
-            — new items insert at the midpoint between neighbors, so a reorder
-            touches one row instead of re-sequencing the whole list, with collapse
-            detection and rebalancing.
+            Dragging a card updates the board immediately. tRPC subscriptions
+            emit a <code>boardId</code> scoped signal over Server-Sent Events
+            so other clients can refetch their own view with React Query.
+            Updates snapshot and roll back through <code>onMutate</code>,
+            <code>onError</code>, and <code>onSettled</code>. A deleted card
+            can be restored for five seconds. Neighboring positions determine
+            each card&apos;s new index, with occasional rebalancing when
+            positions get too close.
           </p>
           <SlideShow
             images={[
-              `${BASE_PATH}/kanbi/board.png`,
-              `${BASE_PATH}/kanbi/dashboard.png`,
+              `${BASE_PATH}/tasko/board.png`,
+              `${BASE_PATH}/tasko/dashboard.png`,
             ]}
           />
 
@@ -752,39 +1035,31 @@ const projects: Project[] = [
             One auth model, three clients &amp; an MCP server for AI agents
           </TypographyH3>
           <p className="font-mono mb-2">
-            A layered, type-safe authorization model encodes access control at the
-            procedure level — <code>protectedProcedure</code> →{" "}
-            <code>projectProcedure</code> → <code>boardProcedure</code> →{" "}
-            <code>publicBoardProcedure</code> (share token, no auth) — with role
-            checks gating every mutation. The same model is reused across three
-            entry points so ACLs can&apos;t drift: browser cookies, hashed
-            per-device bearer tokens for mobile (SHA-256 at rest), and OAuth-2.1
-            JWTs for AI agents. The spec-compliant MCP server (Streamable HTTP)
-            exposes 8 read/write tools through a full OAuth 2.1 flow — dynamic
-            client registration, a consent screen, JWKS-verified JWTs — each tool a
-            thin wrapper over the existing tRPC procedures via a JWT→session
-            bridge, so permissions, validation, ordering, and the realtime bus are
-            all reused; agent-authored HTML is server-side sanitized.
+            Access checks run through <code>protectedProcedure</code>,{" "}
+            <code>projectProcedure</code>, and <code>boardProcedure</code>.
+            A <code>publicBoardProcedure</code> handles view-only links.
+            Browser sessions, mobile device tokens, and OAuth tokens map to
+            the same sample workspace roles. The MCP server offers six
+            tools over Streamable HTTP, including reading a card and moving
+            it to another column. It reuses the same tRPC validation and
+            publishes the usual board update event.
           </p>
-          <SlideShow images={[`${BASE_PATH}/kanbi/profile.png`]} />
+          <SlideShow images={[`${BASE_PATH}/tasko/profile.png`]} />
 
           <TypographyH3 className="my-4 mt-8">
             Native Android dock dashboard &amp; AI task drafting
           </TypographyH3>
           <p className="font-mono mb-2">
-            A custom native Android Expo module written in Kotlin implements
-            Android&apos;s <code>DreamService</code> (the system daydream): dock
-            the phone and the OS launches a React Native root view rendering the
-            active task and a Pomodoro timer — a genuine focus dashboard, with{" "}
-            <code>showWhenLocked</code>, screen-on, and keyguard dismissal handled
-            natively. Devices pair by QR with secure token storage
-            (<code>expo-secure-store</code>). On the web, paste a raw client
-            message and a Groq-backed LLM extracts structured, actionable issues
-            (title, description, label, priority); rich-text descriptions use Tiptap
-            with <code>@mention</code> and <code>#ticket</code> cross-reference
-            extensions.
+            A Kotlin Expo module uses Android&apos;s <code>DreamService</code>{" "}
+            to display the current task and a focus timer while a phone is
+            docked. A <code>showWhenLocked</code> screen displays the timer.
+            Demo devices pair through a QR code and keep the token in{" "}
+            <code>expo-secure-store</code>. The web app turns a sample support
+            note into draft titles, labels, and priorities. Tiptap supports
+            <code>@mention</code> and <code>#ticket</code> references in
+            task descriptions.
           </p>
-          <SlideShow images={[`${BASE_PATH}/kanbi/ai-draft.png`]} />
+          <SlideShow images={[`${BASE_PATH}/tasko/ai-draft.png`]} />
         </div>
       );
     },
@@ -795,8 +1070,8 @@ const projects: Project[] = [
     title: "My Portfolio",
     src: "/assets/projects-screenshots/portfolio/landing.png",
     screenshots: ["1.png"],
-    live: "https://nareshkhatri.dev",
-    github: "https://github.com/Naresh-Khatri/Portfolio",
+    live: config.site,
+    github: config.github.repoUrl,
     skills: {
       frontend: [
         PROJECT_SKILLS.ts,
@@ -810,18 +1085,18 @@ const projects: Project[] = [
       return (
         <div>
           <TypographyP className="font-mono ">
-            Welcome to my digital playground, where creativity meets code in the
-            dopest way possible.
+            A sample developer portfolio with interactive 3D scenes, project
+            notes, and a few things to discover along the way.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
           <TypographyH3 className="my-4 mt-8">
             Beautiful 3D Objects{" "}
           </TypographyH3>
           <p className="font-mono mb-2">
-            Did you see that 3D keyboard modal? Yeah! I made that. That
-            interactive keyboard is being rendered in 3D on a webpage 🤯, and
-            pressing each keycap reveals a skill in a goofy way. It&apos;s like
-            typing, but make it art.
+            The interactive 3D keyboard doubles as a skills list. Press a
+            keycap to see the corresponding tool and a short description.
+            The sample scene also reacts to a few familiar keyboard
+            shortcuts.
           </p>
           <SlideShow
             images={[
@@ -831,13 +1106,13 @@ const projects: Project[] = [
           />
           <TypographyH3 className="my-4 ">Space Theme</TypographyH3>
           <p className="font-mono mb-2">
-            Dark background + floating particles = out-of-this-world cool.
+            The dark background and drifting particles tie the pages together.
           </p>
           <SlideShow images={[`${BASE_PATH}/portfolio/navbar.png`]} />
           <TypographyH3 className="my-4 mt-8">Projects</TypographyH3>
 
           <p className="font-mono mb-2">
-            My top personal and freelance projects — no filler, all killer.
+            Sample personal and freelance projects with previews and tech stacks.
           </p>
           <SlideShow
             images={[
@@ -846,7 +1121,7 @@ const projects: Project[] = [
             ]}
           />
           <p className="font-mono mb-2 mt-8 text-center">
-            This site&apos;s not just a portfolio — it&apos;s a whole vibe.
+            Save a tour of the site for after you&apos;ve tried the keyboard.
           </p>
         </div>
       );

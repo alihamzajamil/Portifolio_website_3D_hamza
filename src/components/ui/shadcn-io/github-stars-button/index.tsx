@@ -12,7 +12,7 @@ import {
 
 import { cn } from '@/lib/utils';
 import { SlidingNumber } from '../sliding-number';
-import { Fragment, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useReducer, useRef, useState } from 'react';
 
 type FormatNumberResult = { number: string[]; unit: string };
 
@@ -36,16 +36,14 @@ function formatNumber(num: number, formatted: boolean): FormatNumberResult {
 }
 
 type GitHubStarsButtonProps = Omit<HTMLMotionProps<'a'>, 'ref'> & {
-  username: string;
-  repo: string;
+  href: string;
   stars: number;
   transition?: SpringOptions;
   formatted?: boolean;
 };
 
 function GitHubStarsButton({
-  username,
-  repo,
+  href,
   stars,
   transition = { stiffness: 90, damping: 50 },
   formatted = false,
@@ -59,11 +57,6 @@ function GitHubStarsButton({
   const [, forceRender] = useReducer((x) => x + 1, 0);
   const [isCompleted, setIsCompleted] = useState(false);
   const [displayParticles, setDisplayParticles] = useState(false);
-
-  const repoUrl = useMemo(
-    () => `https://github.com/${username}/${repo}`,
-    [username, repo],
-  );
 
   const handleDisplayParticles = useCallback(() => {
     setDisplayParticles(true);
@@ -121,14 +114,14 @@ function GitHubStarsButton({
     (e: React.MouseEvent<HTMLAnchorElement>) => {
       e.preventDefault();
       handleDisplayParticles();
-      setTimeout(() => window.open(repoUrl, '_blank'), 500);
+      setTimeout(() => window.open(href, '_blank', 'noopener,noreferrer'), 500);
     },
-    [handleDisplayParticles, repoUrl],
+    [handleDisplayParticles, href],
   );
 
   return (
     <motion.a
-      href={repoUrl}
+      href={href}
       rel="noopener noreferrer"
       target="_blank"
       whileTap={{ scale: 0.95 }}

@@ -5,10 +5,8 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { Download, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { config } from "@/data/config";
 import ResumeDoodle from "./resume-doodle";
-
-// Drop the compiled PDF here: frontend/public/Naresh_Khatri_Resume.pdf
-const RESUME_PATH = "/Naresh_Khatri_Resume.pdf";
 
 export default function ResumeView() {
   return (
@@ -38,7 +36,7 @@ export default function ResumeView() {
           </Link>
           <Button>
             <a
-              href={RESUME_PATH}
+              href={config.resumePath}
               download
               className="flex gap-2 text-sm transition-colors hover:text-foreground"
             >
@@ -59,8 +57,8 @@ export default function ResumeView() {
           className="aspect-[210/297] w-full overflow-hidden rounded-2xl bg-white shadow-xl"
         >
           <ResumeDoodle
-            src={`${RESUME_PATH}#toolbar=0&navpanes=0&view=FitH`}
-            title="Naresh Khatri — Résumé"
+            src={`${config.resumePath}#toolbar=0&navpanes=0&view=FitH`}
+            title={`${config.author} — Résumé`}
           />
         </motion.div>
       </div>

@@ -8,7 +8,6 @@ import SiteFrame from "@/components/site-frame";
 import GitHubStars from "@/components/header/github-stars";
 import { Providers } from "@/components/providers";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { UMAMI_SRC } from "@/lib/umami";
 
 /* Body/base font — Space Grotesk, bound to --font-sans (applied as `font-sans`
  * on <html>). Everything that isn't a heading inherits this. */
@@ -26,7 +25,6 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
-  // pins every relative/OG url to the .dev origin so nothing canonicalises back to .site
   metadataBase: new URL(config.site),
   alternates: { canonical: "./" },
   title: config.title,
@@ -79,6 +77,9 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const umamiSrc = process.env.UMAMI_DOMAIN;
+  const umamiSiteId = process.env.UMAMI_SITE_ID;
+
   return (
     <html
       lang="en"
@@ -95,11 +96,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        {process.env.UMAMI_SITE_ID && (
+        {umamiSrc && umamiSiteId && (
           <Script
             defer
-            src={UMAMI_SRC}
-            data-website-id={process.env.UMAMI_SITE_ID}
+            src={umamiSrc}
+            data-website-id={umamiSiteId}
           />
         )}
       </head>
