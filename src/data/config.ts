@@ -4,7 +4,7 @@ const site = "https://example.com";
 const config = {
   title: `${author} | AI Full Stack Developer & Data Analyst`,
   description: {
-    long: `${author}, an AI full stack developer and data analyst. Sample projects include CartDeck, notivo, Coding Geese, QuizBlox, PostSprig and Tasko.`,
+    long: `${author}, an AI full stack developer and data analyst. Projects include ProspectAI, MarketLens, Local Voice Agent, QuizUp, NHS Patient Feedback NLP and UMT Navigator.`,
     short:
       `Discover the portfolio of ${author}, an AI full stack developer and data analyst creating interactive web experiences and innovative projects.`,
   },
@@ -17,12 +17,12 @@ const config = {
     "web development",
     "3D animations",
     "interactive websites",
-    "CartDeck",
-    "notivo",
-    "Coding Geese",
-    "QuizBlox",
-    "PostSprig",
-    "Tasko",
+    "ProspectAI",
+    "MarketLens",
+    "Local Voice Agent",
+    "QuizUp",
+    "NHS Patient Feedback NLP",
+    "UMT Navigator",
     "web design",
     "GSAP",
     "React",
@@ -37,7 +37,7 @@ const config = {
   resumePath: "/Morgan_Parker_Resume.pdf",
 
   github: {
-    repoUrl: `${site}/#github-3d-portfolio`,
+    repoUrl: "https://github.com/alihamzajamil/Portifolio_website_3D",
     stars: 1284,
   },
 

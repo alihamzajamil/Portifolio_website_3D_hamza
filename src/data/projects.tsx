@@ -2,7 +2,6 @@ import AceTernityLogo from "@/components/logos/aceternity";
 import SlideShow from "@/components/slide-show";
 import { Button } from "@/components/ui/button";
 import { TypographyH3, TypographyP } from "@/components/ui/typography";
-import { config } from "@/data/config";
 import { ArrowUpRight, ExternalLink, Link2, MoveUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -243,6 +242,36 @@ const PROJECT_SKILLS = {
     bg: "black",
     fg: "white",
     icon: <span className="text-xs font-bold">Wh</span>,
+  },
+  flask: {
+    title: "Flask",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">Fl</span>,
+  },
+  openai: {
+    title: "OpenAI",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">AI</span>,
+  },
+  pytorch: {
+    title: "PyTorch",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">Pt</span>,
+  },
+  huggingface: {
+    title: "Hugging Face Transformers",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-base">🤗</span>,
+  },
+  chartjs: {
+    title: "Chart.js",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">Ch</span>,
   },
   llamacpp: {
     title: "llama.cpp / Qwen2.5",
@@ -523,543 +552,201 @@ const projects: Project[] = [
     },
   },
   {
-    id: "cartdeck",
-    category: "Commerce platform",
-    title: "CartDeck",
-    src: "/assets/projects-screenshots/cartdeck/landing.png",
-    screenshots: ["landing.png"],
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.reactNative,
-        PROJECT_SKILLS.tailwind,
-      ],
-      backend: [
-        PROJECT_SKILLS.hono,
-        PROJECT_SKILLS.trpc,
-        PROJECT_SKILLS.drizzle,
-        PROJECT_SKILLS.postgres,
-        PROJECT_SKILLS.redis,
-        PROJECT_SKILLS.betterAuth,
-        PROJECT_SKILLS.cloudflare,
-        PROJECT_SKILLS.docker,
-      ],
-    },
-    live: `${config.site}/#cartdeck`,
-    // Private repo (commercial product) — intentionally no public source link
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            A multi-tenant commerce platform for small shops, built as a
-            full-stack demo.
-          </TypographyP>
-          <TypographyP className="font-mono ">
-            A pnpm/Turborepo monorepo with 5 applications and 9 shared packages:
-            a merchant dashboard, customer storefront, catalog API, and React
-            Native apps for shoppers and checkout staff. A 42-table
-            Drizzle/Postgres schema and 26 tRPC routers share types across the
-            applications. The sample catalog covers 4 store types: retail,
-            takeaway, local pickup, and downloads.
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-
-          <TypographyH3 className="my-4 mt-8">Payments &amp; reliability</TypographyH3>
-          <p className="font-mono mb-2">
-            A sandbox payment provider issues store tokens cached in Redis.
-            Orders, refunds, and checkout sessions use idempotency keys so
-            refreshes and repeated test webhooks leave the same result. A
-            BullMQ/Redis queue retries notification and order jobs up to 4
-            times with backoff, while a sample event log lets merchants review
-            and replay failed jobs.
-          </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/cartdeck/orders.png`,
-              `${BASE_PATH}/cartdeck/login.png`,
-            ]}
-          />
-
-          <TypographyH3 className="my-4 mt-8">AI storefront generation</TypographyH3>
-          <p className="font-mono mb-2">
-            <em>In progress.</em> A generator uses a sample product catalog and
-            a style brief to draft storefront sections in an isolated
-            container. Type checking and linting run before a queued preview
-            deploys to a Cloudflare Worker. A preview health check can send the
-            store back to its previous theme.
-          </p>
-
-          <TypographyH3 className="my-4 mt-8">Domain modeling &amp; breadth</TypographyH3>
-          <p className="font-mono mb-2">
-            A typed event bus and per-store plugins share the same order flow
-            across 4 sample stores. The merchant dashboard includes a theme
-            builder, reports, inventory, discounts, and a cart recovery queue.
-            Clerk, a sample assistant, answers questions from seeded store
-            records. The checkout app previews printed receipts and supports
-            barcode entry and local printer discovery.
-          </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/cartdeck/storefront.png`,
-              `${BASE_PATH}/cartdeck/themes.png`,
-            ]}
-          />
-        </div>
-      );
-    },
-  },
-  {
-    id: "notivo",
-    category: "Local-first desktop app",
-    title: "notivo",
-    src: "/assets/projects-screenshots/notivo/landing.webp",
-    screenshots: ["landing.webp"],
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.electron,
-        PROJECT_SKILLS.vite,
-        PROJECT_SKILLS.tailwind,
-        PROJECT_SKILLS.astro,
-      ],
-      backend: [
-        PROJECT_SKILLS.node,
-        PROJECT_SKILLS.sqlite,
-        PROJECT_SKILLS.drizzle,
-        PROJECT_SKILLS.ffmpeg,
-        PROJECT_SKILLS.aiSDK,
-        PROJECT_SKILLS.ollama,
-        PROJECT_SKILLS.cloudflare,
-      ],
-    },
-    live: `${config.site}/#notivo`,
-    github: `${config.site}/#github-notivo`,
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            A private meeting archive — &quot;your notes stay on your desk.&quot;
-          </TypographyP>
-          <TypographyP className="font-mono ">
-            A desktop demo watches a folder of practice recordings and creates
-            searchable transcripts with a side-by-side video player. Speaker
-            labels, search, and transcripts are stored on the device. The
-            Electron, React 19, and TypeScript app has sample builds for Linux
-            x64 and Apple Silicon, with a $59 one-time license shown in the
-            mock checkout.
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-
-          <TypographyH3 className="my-4 mt-8">
-            Drop a file, get a transcript
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            New sample recordings move through a saved queue: discover, probe,
-            extract audio, detect speech, transcribe, label speakers, merge,
-            and index. An interrupted job picks up from the last completed
-            stage. Whisper runs in a utility process on Vulkan or Metal and
-            saves roughly 25-second chunks to SQLite as they finish. Speaker
-            labels use a local diarization model with a CPU fallback, and
-            users can edit speaker names across the sample library.
-          </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/notivo/transcript.png`,
-              `${BASE_PATH}/notivo/library.png`,
-            ]}
-          />
-
-          <TypographyH3 className="my-4 mt-8">
-            Search every word, land on the exact second
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            SQLite FTS5 searches practice transcripts, summaries, and notes
-            and opens a recording at the matching time. A command palette
-            jumps between recordings, speaker bands mark the timeline, and
-            glossary rules correct terms across a transcript. Exports include
-            TXT, JSON, SRT, and VTT, with a Markdown copy for notes.
-          </p>
-
-          <TypographyH3 className="my-4 mt-8">
-            Optional AI with timestamp citations
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            Overviews and chat threads can use a local Ollama or LM Studio
-            connection or a configurable provider. The demo sends selected
-            text with segment IDs, resolves valid citations to timestamps,
-            and omits references that cannot be found in the recording. A
-            preview panel lists the transcript excerpts before sending. The
-            playback files stay in the local library.
-          </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/notivo/overview.png`,
-              `${BASE_PATH}/notivo/ai-connection.png`,
-            ]}
-          />
-        </div>
-      );
-    },
-  },
-  {
-    id: "codinggeese",
-    category: "Real-time coding platform",
-    title: "Coding Geese",
-    src: "/assets/projects-screenshots/codinggeese/landing.png",
-    screenshots: ["landing.png"],
+    id: "quizup",
+    category: "AI learning platform",
+    title: "QuizUp",
+    src: "/assets/projects-screenshots/quizup/quiz-builder.png",
+    screenshots: ["quiz-builder.png"],
     skills: {
       frontend: [
         PROJECT_SKILLS.ts,
         PROJECT_SKILLS.next,
         PROJECT_SKILLS.react,
         PROJECT_SKILLS.tailwind,
-        PROJECT_SKILLS.codemirror,
-        PROJECT_SKILLS.reactFlow,
+        PROJECT_SKILLS.zustand,
       ],
       backend: [
-        PROJECT_SKILLS.node,
-        PROJECT_SKILLS.trpc,
-        PROJECT_SKILLS.drizzle,
-        PROJECT_SKILLS.postgres,
-        PROJECT_SKILLS.yjs,
-        PROJECT_SKILLS.hocuspocus,
-        PROJECT_SKILLS.betterAuth,
-        PROJECT_SKILLS.docker,
+        PROJECT_SKILLS.python,
+        PROJECT_SKILLS.flask,
+        PROJECT_SKILLS.openai,
+        PROJECT_SKILLS.mongo,
       ],
     },
-    live: `${config.site}/#coding-geese`,
-    github: `${config.site}/#github-coding-geese`,
+    live: "#",
+    github: "https://github.com/alihamzajamil/AI-Integerated-Self-Assesment-Portal",
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            A coding practice demo with a multi-language judge, a shared
-            editor, and a system design simulation.
+            An AI self-assessment portal that turns a topic or a passage into
+            a practice quiz.
           </TypographyP>
           <TypographyP className="font-mono ">
-            Coding Geese is a sample real-time coding platform with 2 apps
-            and 6 shared packages in a TypeScript Turborepo workspace. Next.js
-            and React serve the web UI, tRPC handles typed requests, and
-            Drizzle stores practice submissions in a 16-table PostgreSQL
-            schema. A separate Node service manages collaboration rooms.
+            Choose the education level, language (English or Urdu), question
+            format and length, then answer the generated questions in the
+            browser. Signed-in learners can save attempts and review their
+            answers, explanations and scores from a dashboard. Next.js 14
+            serves the React and TypeScript interface, and a Flask service
+            generates questions with OpenAI.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
 
           <TypographyH3 className="my-4 mt-8">
-            Goslings — real-time collaborative editor
+            Generate, answer &amp; review
           </TypographyH3>
           <p className="font-mono mb-2">
-            A shared Y.js editor syncs over a Hocuspocus WebSocket service.
-            It shows peer cursors and stores document snapshots in Postgres.
-            The seeded rooms include owners, editors, and read-only viewers,
-            with membership checked by the server for each connection.
-            Participants can fork a room, review a saved revision, send a
-            message, and open a preview that refreshes once per minute.
+            Paste a reading passage or name a topic to get multiple-choice or
+            true/false questions with an answer key and explanations. Each
+            correct answer scores 10 points, saved attempts show your
+            responses next to the expected answers, and the generated quiz
+            can be exported as a PDF.
           </p>
           <SlideShow
             images={[
-              `${BASE_PATH}/codinggeese/goslings-editor.png`,
-              `${BASE_PATH}/codinggeese/goslings.png`,
+              `${BASE_PATH}/quizup/quiz-builder.png`,
+              `${BASE_PATH}/quizup/portal-home.jpg`,
             ]}
           />
 
           <TypographyH3 className="my-4 mt-8">
-            CG Judge — sample code execution engine
+            Accounts, dashboards &amp; architecture
           </TypographyH3>
           <p className="font-mono mb-2">
-            A practice judge offers 8 languages, including Python, JavaScript,
-            and Rust. Each language has a test wrapper that parses typed
-            inputs, compares results, and limits feedback for hidden cases.
-            The demo queues a submission, polls for its verdict, and stores
-            the score once. Sample statistics use a rolling set of past
-            submissions to show the runtime percentile.
+            JWT access and refresh tokens secure learner accounts, and
+            Mongoose stores attempts in MongoDB. The learner dashboard tracks
+            saved quizzes and aggregate scores, while an admin analytics view
+            is available to accounts with the admin role. Zustand holds user
+            and quiz state on the client.
           </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/codinggeese/problems.png`,
-              `${BASE_PATH}/codinggeese/problem.png`,
-              `${BASE_PATH}/codinggeese/machine-coding.png`,
-            ]}
-          />
-
-          <TypographyH3 className="my-4 mt-8">
-            System Design — simulation game
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            Assemble a network from 14 building blocks on a React Flow
-            canvas and run simulated requests through it. The TypeScript
-            engine models capacity, latency, warm caches, and single points
-            of failure. Eight example levels award up to 3 stars across
-            reliability, performance, and efficiency. Reference diagrams
-            exercise each level with several traffic patterns.
-          </p>
-          <SlideShow images={[`${BASE_PATH}/codinggeese/sysdesign.png`]} />
+          <SlideShow images={[`${BASE_PATH}/quizup/sign-up.png`]} />
         </div>
       );
     },
   },
   {
-    id: "quizblox",
-    category: "Real-time quiz platform",
-    title: "QuizBlox",
-    src: "/assets/projects-screenshots/quizblox/landing.png",
-    screenshots: ["landing.png"],
+    id: "nhs-nlp",
+    category: "NLP research",
+    title: "NHS Patient Feedback NLP",
+    src: "/assets/projects-screenshots/nhs-nlp/visualization-sentiment.png",
+    screenshots: ["visualization-sentiment.png"],
     skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.tailwind,
-        PROJECT_SKILLS.motion,
-      ],
+      frontend: [PROJECT_SKILLS.jupyter],
       backend: [
-        PROJECT_SKILLS.trpc,
-        PROJECT_SKILLS.partykit,
-        PROJECT_SKILLS.drizzle,
-        PROJECT_SKILLS.postgres,
-        PROJECT_SKILLS.betterAuth,
-        PROJECT_SKILLS.cloudflare,
-        PROJECT_SKILLS.docker,
+        PROJECT_SKILLS.python,
+        PROJECT_SKILLS.pandas,
+        PROJECT_SKILLS.sklearn,
+        PROJECT_SKILLS.pytorch,
+        PROJECT_SKILLS.huggingface,
       ],
     },
-    live: `${config.site}/#quizblox`,
-    // Private repo (commercial product) — intentionally no public source link
+    live: "#",
+    github: "https://github.com/alihamzajamil/NHS-Patient-Feedback-NLP",
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            A live quiz and audience engagement platform for sample events
-            and classrooms.
+            An MSc project classifying written NHS patient feedback with
+            natural language processing.
           </TypographyP>
           <TypographyP className="font-mono ">
-            Hosts write questions or start from a generated draft and run a
-            shared quiz. Players join a sample room with a PIN or QR code
-            and see scores update as the host advances. Example organizations
-            can try self-paced quizzes, team rounds, reports, billing screens,
-            and custom branding. The demo spans about 36K lines of TypeScript
-            across 210 files.
+            Using 1,998 Care Opinion feedback records, the project asks two
+            questions: can a model tell whether a comment is positive,
+            negative or neutral, and can it assign several feedback
+            categories to the same comment? Six notebooks cover exploratory
+            analysis, preprocessing, classical baselines, a pretrained
+            RoBERTa model, and multi-label classification with fine-tuned
+            BERT.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
 
           <TypographyH3 className="my-4 mt-8">
-            Server-authoritative game engine
+            Sentiment classification
           </TypographyH3>
           <p className="font-mono mb-2">
-            PartyKit keeps a state machine in each room and sends updates
-            over WebSockets. The server owns the timer and scores answers by
-            speed and streak, then ranks ties consistently. Team rounds use
-            the same message protocol as solo rooms. Returning players receive
-            a snapshot of the current round, and correct answers appear when
-            the host closes the question.
-          </p>
-          <SlideShow images={[`${BASE_PATH}/quizblox/dashboard.png`]} />
-
-          <TypographyH3 className="my-4 mt-8">
-            Edge-to-DB security boundary &amp; AI authoring
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            The room worker persists results through an internal Next.js API
-            so the Postgres connection stays in one service. Fifteen tRPC
-            routers use Zod to validate inputs and enforce workspace roles.
-            A drafting tool turns sample topics or PDF handouts into questions,
-            with a quota for each workspace. Hosts can export demo reports as
-            CSV, Excel, or PDF.
+            TF-IDF features over words and two-word phrases feed logistic
+            regression, a linear SVM and multinomial Naive Bayes, compared
+            against a pretrained CardiffNLP RoBERTa model. The Linear SVM
+            scored best with 0.937 accuracy and 0.920 macro F1. Because 84% of
+            comments are positive, macro F1 exposes how much accuracy alone
+            can hide.
           </p>
           <SlideShow
             images={[
-              `${BASE_PATH}/quizblox/editor.png`,
-              `${BASE_PATH}/quizblox/library.png`,
+              `${BASE_PATH}/nhs-nlp/sentiment-models.png`,
+              `${BASE_PATH}/nhs-nlp/sentiment-distribution.png`,
             ]}
           />
-        </div>
-      );
-    },
-  },
-  {
-    id: "postsprig",
-    category: "AI social SaaS",
-    title: "PostSprig",
-    src: "/assets/projects-screenshots/postsprig/landing.png",
-    screenshots: ["landing.png"],
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.tailwind,
-        PROJECT_SKILLS.motion,
-        PROJECT_SKILLS.nextIntl,
-      ],
-      backend: [
-        PROJECT_SKILLS.trpc,
-        PROJECT_SKILLS.drizzle,
-        PROJECT_SKILLS.postgres,
-        PROJECT_SKILLS.betterAuth,
-        PROJECT_SKILLS.aiSDK,
-        PROJECT_SKILLS.anthropic,
-        PROJECT_SKILLS.mistral,
-        PROJECT_SKILLS.cloudflare,
-      ],
-    },
-    // Private repo (commercial product) — intentionally no public source link
-    live: `${config.site}/#postsprig`,
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            A sample SaaS for turning café feedback into social posts in
-            several languages.
-          </TypographyP>
-          <TypographyP className="font-mono ">
-            A Next.js App Router demo with about 42K lines of TypeScript.
-            Postgres, Drizzle, tRPC, and React share types across separate
-            views for diners, shop owners, counter staff, admins, and
-            visitors. The example includes 170 React components, 12 typed
-            routers, and an 18-table schema. Seeded content illustrates four
-            languages and several brand voices.
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
 
           <TypographyH3 className="my-4 mt-8">
-            Spriglet — agentic AI analytics assistant
+            Multi-label category prediction
           </TypographyH3>
           <p className="font-mono mb-2">
-            Spriglet uses the Vercel AI SDK and Mistral to query seeded
-            reports through eight workspace tools. It skips repeated calls,
-            caps each response, and trims chat history before sending a request.
-            Within five steps, the assistant uses a{" "}
-            <code>present_actions</code> tool to return structured suggestions.
-            Links are checked against the current workspace before they appear
-            in the sample answer.
-          </p>
-          <SlideShow images={[`${BASE_PATH}/postsprig/dashboard.png`]} />
-
-          <TypographyH3 className="my-4 mt-8">
-            AI content-generation pipeline
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            Claude drafts sample captions from a café rating, a photo, and a
-            short note. Zod validates the structured output for five platforms
-            and four languages. The workspace supplies tone and moderation
-            settings, with a set of canned drafts when generation is
-            unavailable. A searchable help library combines Mistral embeddings
-            with keyword matching.
-          </p>
-          <SlideShow images={[`${BASE_PATH}/postsprig/posts.png`]} />
-
-          <TypographyH3 className="my-4 mt-8">
-            In-browser video editor &amp; multi-tenant security
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            A sample editor renders pictures and short H.264 clips in the
-            browser with Canvas 2D, WebCodecs <code>VideoEncoder</code>, and
-            mp4-muxer. Users can drag or resize captions and choose a preset.
-            Zustand and IndexedDB save unfinished drafts, while compressed
-            media uploads through presigned R2 URLs. Workspace and outlet
-            roles guard the tRPC routes. Cross-workspace records return
-            <code>NOT_FOUND</code>, and counter staff sign in with a device
-            token and a staff PIN.
+            Keeping the 29 most frequent of 51 category codes, one-vs-rest
+            logistic regression over TF-IDF was compared with a fine-tuned
+            bert-base-uncased model, each using a probability threshold to
+            assign labels. The classical model led in the recorded runs with
+            a micro F1 of 0.445.
           </p>
         </div>
       );
     },
   },
   {
-    id: "tasko",
-    category: "Realtime project tracker",
-    title: "Tasko",
-    src: "/assets/projects-screenshots/tasko/landing.png",
-    screenshots: ["landing.png"],
+    id: "umt-navigator",
+    category: "Campus navigation app",
+    title: "UMT Navigator",
+    src: "/assets/projects-screenshots/umt-navigator/campus-home.png",
+    screenshots: ["campus-home.png"],
     skills: {
       frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
+        PROJECT_SKILLS.js,
         PROJECT_SKILLS.react,
-        PROJECT_SKILLS.reactNative,
-        PROJECT_SKILLS.expo,
         PROJECT_SKILLS.tailwind,
+        PROJECT_SKILLS.chartjs,
       ],
-      backend: [
-        PROJECT_SKILLS.trpc,
-        PROJECT_SKILLS.drizzle,
-        PROJECT_SKILLS.postgres,
-        PROJECT_SKILLS.betterAuth,
-        PROJECT_SKILLS.mcp,
-        PROJECT_SKILLS.cloudflare,
-        PROJECT_SKILLS.turborepo,
-        PROJECT_SKILLS.docker,
-      ],
+      backend: [],
     },
-    live: `${config.site}/#tasko`,
-    github: `${config.site}/#github-tasko`,
+    live: "#",
+    github: "https://github.com/alihamzajamil/UMT-Naviagtion",
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            A keyboard-first Kanban tracker for small teams working on shared
-            boards.
+            A React prototype that helps students, staff and visitors find
+            their way around UMT Lahore.
           </TypographyP>
           <TypographyP className="font-mono ">
-            A TypeScript demo in a pnpm and Turborepo workspace. A Next.js
-            app, an OAuth MCP server, and an Expo companion share types from
-            Postgres and Drizzle through tRPC and React. The workspace
-            includes about 18K lines of TypeScript, 14 routers, 22 tables,
-            and six scoped agent tools for sample task boards.
+            UMT Navigator introduces the University of Management and
+            Technology campus through public pages that lead into a dedicated
+            navigator, with a separate admin area exploring how campus
+            information could be managed. Built with React 18, React Router 6,
+            Tailwind CSS, Chart.js and Axios.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
 
           <TypographyH3 className="my-4 mt-8">
-            Realtime collaboration &amp; fractional ordering
+            Campus pages &amp; navigator
           </TypographyH3>
           <p className="font-mono mb-2">
-            Dragging a card updates the board immediately. tRPC subscriptions
-            emit a <code>boardId</code> scoped signal over Server-Sent Events
-            so other clients can refetch their own view with React Query.
-            Updates snapshot and roll back through <code>onMutate</code>,
-            <code>onError</code>, and <code>onSettled</code>. A deleted card
-            can be restored for five seconds. Neighboring positions determine
-            each card&apos;s new index, with occasional rebalancing when
-            positions get too close.
+            The homepage, About and Features pages introduce the university and
+            link to the navigator and a contact form. The navigator page
+            reserves space for an interactive campus map, ready for a map
+            integration with searchable destinations and directions.
           </p>
           <SlideShow
             images={[
-              `${BASE_PATH}/tasko/board.png`,
-              `${BASE_PATH}/tasko/dashboard.png`,
+              `${BASE_PATH}/umt-navigator/campus-home.png`,
+              `${BASE_PATH}/umt-navigator/navigator.png`,
             ]}
           />
 
-          <TypographyH3 className="my-4 mt-8">
-            One auth model, three clients &amp; an MCP server for AI agents
-          </TypographyH3>
+          <TypographyH3 className="my-4 mt-8">Admin dashboard</TypographyH3>
           <p className="font-mono mb-2">
-            Access checks run through <code>protectedProcedure</code>,{" "}
-            <code>projectProcedure</code>, and <code>boardProcedure</code>.
-            A <code>publicBoardProcedure</code> handles view-only links.
-            Browser sessions, mobile device tokens, and OAuth tokens map to
-            the same sample workspace roles. The MCP server offers six
-            tools over Streamable HTTP, including reading a card and moving
-            it to another column. It reuses the same tRPC validation and
-            publishes the usual board update event.
+            The admin view renders a Chart.js chart alongside a sidebar for
+            location, user and settings screens, prototyping how campus data
+            could be managed.
           </p>
-          <SlideShow images={[`${BASE_PATH}/tasko/profile.png`]} />
-
-          <TypographyH3 className="my-4 mt-8">
-            Native Android dock dashboard &amp; AI task drafting
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            A Kotlin Expo module uses Android&apos;s <code>DreamService</code>{" "}
-            to display the current task and a focus timer while a phone is
-            docked. A <code>showWhenLocked</code> screen displays the timer.
-            Demo devices pair through a QR code and keep the token in{" "}
-            <code>expo-secure-store</code>. The web app turns a sample support
-            note into draft titles, labels, and priorities. Tiptap supports
-            <code>@mention</code> and <code>#ticket</code> references in
-            task descriptions.
-          </p>
-          <SlideShow images={[`${BASE_PATH}/tasko/ai-draft.png`]} />
+          <SlideShow images={[`${BASE_PATH}/umt-navigator/admin-dashboard.png`]} />
         </div>
       );
     },
@@ -1070,8 +757,8 @@ const projects: Project[] = [
     title: "My Portfolio",
     src: "/assets/projects-screenshots/portfolio/landing.png",
     screenshots: ["1.png"],
-    live: config.site,
-    github: config.github.repoUrl,
+    live: "#",
+    github: "https://github.com/alihamzajamil/Portifolio_website_3D",
     skills: {
       frontend: [
         PROJECT_SKILLS.ts,
@@ -1085,7 +772,7 @@ const projects: Project[] = [
       return (
         <div>
           <TypographyP className="font-mono ">
-            A sample developer portfolio with interactive 3D scenes, project
+            My developer portfolio, with interactive 3D scenes, project
             notes, and a few things to discover along the way.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
@@ -1095,7 +782,7 @@ const projects: Project[] = [
           <p className="font-mono mb-2">
             The interactive 3D keyboard doubles as a skills list. Press a
             keycap to see the corresponding tool and a short description.
-            The sample scene also reacts to a few familiar keyboard
+            The scene also reacts to a few familiar keyboard
             shortcuts.
           </p>
           <SlideShow
@@ -1112,7 +799,8 @@ const projects: Project[] = [
           <TypographyH3 className="my-4 mt-8">Projects</TypographyH3>
 
           <p className="font-mono mb-2">
-            Sample personal and freelance projects with previews and tech stacks.
+            My AI, data science and full-stack projects with previews and tech
+            stacks.
           </p>
           <SlideShow
             images={[

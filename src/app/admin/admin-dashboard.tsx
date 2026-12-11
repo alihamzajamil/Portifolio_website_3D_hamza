@@ -45,18 +45,18 @@ type ContentForm = Pick<ContentItem, "title" | "type" | "description" | "status"
 
 const initialContent: ContentItem[] = [
   {
-    id: "project-cartdeck",
-    title: "CartDeck",
+    id: "project-prospectai",
+    title: "ProspectAI",
     type: "Project",
-    description: "A clean storefront and inventory dashboard concept.",
+    description: "AI sales agent with lead scoring and human-approved outreach.",
     status: "Published",
     updatedAt: "Today",
   },
   {
-    id: "project-notivo",
-    title: "notivo",
+    id: "project-marketlens",
+    title: "MarketLens",
     type: "Project",
-    description: "A lightweight notes and planning app.",
+    description: "Research on 98 years of S&P 500 data with ML and backtests.",
     status: "Published",
     updatedAt: "Yesterday",
   },
@@ -85,11 +85,11 @@ const initialContent: ContentItem[] = [
     updatedAt: "Jun 4",
   },
   {
-    id: "project-quizblox",
-    title: "QuizBlox",
+    id: "project-quizup",
+    title: "QuizUp",
     type: "Project",
-    description: "A playful sample quiz and learning experience.",
-    status: "Draft",
+    description: "AI-generated practice quizzes with saved attempts and scores.",
+    status: "Published",
     updatedAt: "Jun 1",
   },
 ];
