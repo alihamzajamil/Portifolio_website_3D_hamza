@@ -13,7 +13,7 @@ export default function DomainNotice() {
   const [show, setShow] = React.useState(false);
 
   React.useEffect(() => {
-    if (!legacyHost) return;
+    if (!legacyHost || !config.site) return;
     try {
       setShow(localStorage.getItem(DISMISS_KEY) !== "1");
     } catch {

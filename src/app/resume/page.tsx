@@ -3,8 +3,7 @@ import ResumeView from "./resume-view";
 
 export const metadata = {
   title: `Résumé | ${config.author}`,
-  description:
-    `Résumé of ${config.author} — Senior Full-Stack Engineer. View online or download the PDF.`,
+  description: `View or download the résumé of ${config.author}, ${config.tagline}.`,
 };
 
 export default function ResumePage() {

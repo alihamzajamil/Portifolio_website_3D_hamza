@@ -9,7 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       // internal component playground — not part of the site
       disallow: ["/api/", "/components", "/components1", "/components2", "/components3", "/components-mono"],
     },
-    sitemap: `${config.site}/sitemap.xml`,
-    host: config.site,
+    ...(config.site ? { sitemap: `${config.site}/sitemap.xml`, host: config.site } : {}),
   };
 }

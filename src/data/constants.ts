@@ -295,6 +295,8 @@ export type Experience = {
   periods: { start: string; end: string }[];
   title: string;
   company: string;
+  employmentType?: "Freelance" | "Full-time" | "Internship";
+  location?: string;
   description: string[];
   skills: SkillNames[];
 };
@@ -302,50 +304,61 @@ export type Experience = {
 export const EXPERIENCE: Experience[] = [
   {
     id: 1,
-    periods: [
-      { start: "Sep 2026", end: "Present" },
-      { start: "Mar 2022", end: "Nov 2024" },
-    ],
-    title: "Freelance Full Stack Developer",
-    company: "Self-employed · Remote",
+    periods: [{ start: "Mar 2021", end: "Present" }],
+    title: "Software Engineer",
+    company: "Fiverr",
+    employmentType: "Freelance",
     description: [
-      "Building an approvals, invoicing and reporting platform for a small bookkeeping studio.",
-      "Delivered 10 sample client projects, covering discovery, deployment and handover.",
-      "Moved spreadsheet workflows into dashboards, cutting weekly reporting from 5h to 45m.",
-      "Built editing panels and CMSs so client teams could update their own pages.",
-      "Managed demo infrastructure on Docker, Nginx and Cloudflare with daily backups.",
+      "Delivered custom web development projects for clients worldwide using HTML, CSS and JavaScript.",
     ],
-    skills: [
-      SkillNames.NEXTJS,
-      SkillNames.REACT,
-      SkillNames.NODEJS,
-      SkillNames.POSTGRES,
-      SkillNames.TAILWIND,
-      SkillNames.DOCKER,
-      SkillNames.CLOUDFLARE,
-    ],
+    skills: [SkillNames.JS],
   },
   {
     id: 2,
-    periods: [{ start: "Nov 2024", end: "Sep 2026" }],
-    title: "Full Stack Developer",
-    company: "Sampleline Studio · Harbor City",
+    periods: [{ start: "Oct 2024", end: "Mar 2025" }],
+    title: "Associate Software Engineer",
+    company: "Programmers Force",
+    employmentType: "Full-time",
+    location: "Lahore, Punjab, Pakistan · On-site",
     description: [
-      "Built an image editor in the browser to replace a $4k/year editing subscription.",
-      "Expanded the example job pipeline to 2k tasks per day and added automatic retries.",
-      "Cut sample image load times by 35% with resized variants, AVIF and CDN caching.",
-      "Tuned database queries and brought the main dashboard from 3s to under 700ms.",
-      "Delivered 24 features and set up CI to publish a preview for every pull request.",
+      "Contributed to front-end development using Vue.js and SCSS in an Agile team.",
     ],
-    skills: [
-      SkillNames.NEXTJS,
-      SkillNames.TS,
-      SkillNames.REACT,
-      SkillNames.NODEJS,
-      SkillNames.MONGODB,
-      SkillNames.DOCKER,
-      SkillNames.GCP,
+    skills: [SkillNames.VUE],
+  },
+  {
+    id: 3,
+    periods: [{ start: "Aug 2023", end: "Jun 2024" }],
+    title: "Software Developer",
+    company: "shopterial.io",
+    employmentType: "Full-time",
+    location: "Lahore, Punjab, Pakistan · Remote",
+    description: [
+      "Helped build user interfaces with React, JavaScript and Three.js.",
     ],
+    skills: [SkillNames.REACT, SkillNames.JS],
+  },
+  {
+    id: 4,
+    periods: [{ start: "Jul 2022", end: "Jul 2023" }],
+    title: "Full-Stack Developer",
+    company: "Woinory Solutions",
+    location: "Lahore, Punjab, Pakistan",
+    description: [
+      "Built scalable, high-availability applications with Node.js and Express.",
+    ],
+    skills: [SkillNames.NODEJS, SkillNames.EXPRESS],
+  },
+  {
+    id: 5,
+    periods: [{ start: "Jun 2021", end: "Dec 2021" }],
+    title: "Frontend Developer",
+    company: "SolutionSurface",
+    employmentType: "Internship",
+    location: "Lahore, Punjab, Pakistan · On-site",
+    description: [
+      "Worked on front-end development using HTML, CSS and JavaScript.",
+    ],
+    skills: [SkillNames.JS],
   },
 ];
 

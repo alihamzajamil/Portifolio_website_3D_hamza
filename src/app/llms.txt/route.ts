@@ -4,14 +4,31 @@ import projects from "@/data/projects";
 import { getBlogPosts } from "@/lib/mdx";
 
 export function GET() {
-  const projectLines = projects.map((p) => {
-    const source = p.github ? ` (source: ${p.github})` : "";
-    return `- [${p.title}](${p.live}): ${p.category}${source}`;
+  const {
+    bio,
+    location,
+    freelancePlatform,
+    skills,
+    education,
+    certifications,
+    linkedinFollowers,
+    linkedinConnections,
+  } = config.profile;
+
+  const projectLines = projects.map(({ title, category, live, github }) => {
+    const hasLiveSite = live && live !== "#";
+    const href = hasLiveSite ? live : github;
+    const label = href ? `[${title}](${href})` : title;
+    const source = hasLiveSite && github ? ` (source: ${github})` : "";
+    return `- ${label}: ${category}${source}`;
   });
 
   const experience = EXPERIENCE.flatMap((e) => [
     `### ${e.title}, ${e.company}`,
-    e.periods.map((p) => `${p.start} - ${p.end}`).join(", "),
+    [e.employmentType, ...e.periods.map((p) => `${p.start} – ${p.end}`)]
+      .filter(Boolean)
+      .join(" · "),
+    ...(e.location ? [e.location] : []),
     "",
     ...e.description.map((d) => `- ${d}`),
     "",
@@ -26,7 +43,25 @@ export function GET() {
     "",
     `> ${config.tagline}`,
     "",
-    `Site: ${config.site}`,
+    ...(config.site ? [`Site: ${config.site}`, ""] : []),
+    "## Profile",
+    "",
+    bio,
+    "",
+    `- Location: ${location}`,
+    `- Freelance platform: ${freelancePlatform}`,
+    `- Core skills: ${skills.join(", ")}`,
+    `- LinkedIn: ${linkedinFollowers} followers, ${linkedinConnections} connections`,
+    "",
+    "## Education",
+    "",
+    ...education.map(({ degree, institution, period, grade }) =>
+      `- ${degree}, ${institution} (${period}${grade ? ` · Grade ${grade}` : ""})`
+    ),
+    "",
+    "## Certifications",
+    "",
+    ...certifications.map(({ title, issuer, issued }) => `- ${title}, ${issuer} (${issued})`),
     "",
     "## Projects",
     "",
@@ -43,12 +78,10 @@ export function GET() {
     "",
     "## Contact",
     "",
-    `- Email: ${config.email.replace("@", "(at)")}`,
-    `- Contact form: ${config.site}/#contact`,
+    ...(config.email ? [`- Email: ${config.email.replace("@", "(at)")}`] : []),
+    `- Contact: ${config.site}/#contact`,
     `- GitHub: ${config.social.github}`,
     `- LinkedIn: ${config.social.linkedin}`,
-    `- X: ${config.social.twitter}`,
-    `- Instagram: ${config.social.instagram}`,
     "",
   ].join("\n");
 

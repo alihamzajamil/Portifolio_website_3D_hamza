@@ -24,9 +24,11 @@ const unbounded = Unbounded({
   display: "swap",
 });
 
+const site = config.site || undefined;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(config.site),
-  alternates: { canonical: "./" },
+  metadataBase: site ? new URL(site) : undefined,
+  alternates: site ? { canonical: "./" } : undefined,
   title: config.title,
   description: config.description.long,
   keywords: config.keywords,
@@ -34,22 +36,22 @@ export const metadata: Metadata = {
   openGraph: {
     title: config.title,
     description: config.description.short,
-    url: config.site,
-    images: [
+    url: site,
+    images: site ? [
       {
         url: config.ogImg,
-        width: 800,
-        height: 600,
-        alt: "Portfolio preview",
+        width: 1200,
+        height: 630,
+        alt: `${config.author}’s portfolio`,
       },
-    ],
+    ] : undefined,
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: site ? "summary_large_image" : "summary",
     title: config.title,
     description: config.description.short,
-    images: [config.ogImg],
+    images: site ? [config.ogImg] : undefined,
   },
   robots: {
     index: true,
@@ -62,13 +64,17 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: config.author,
-  url: config.site,
-  description: config.tagline,
+  url: site,
+  jobTitle: config.tagline,
+  description: config.description.short,
+  homeLocation: { "@type": "Country", name: config.profile.location },
+  alumniOf: config.profile.education.map(({ institution }) => ({
+    "@type": "CollegeOrUniversity",
+    name: institution,
+  })),
   sameAs: [
     config.social.github,
     config.social.linkedin,
-    config.social.twitter,
-    config.social.instagram,
   ],
 };
 
@@ -91,7 +97,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="me" href={config.portfoliosHere} />
+        <link rel="me" href={config.social.github} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

@@ -24,6 +24,10 @@ const Email = z.object({
   message: z.string().min(10, "Message is too short!"),
 });
 export async function POST(req: Request) {
+  if (!config.email) {
+    return Response.json({ error: "Please get in touch on LinkedIn." }, { status: 503 });
+  }
+
   try {
     const ip = req.headers.get("x-forwarded-for") ?? "unknown";
     if (isRateLimited(ip)) {
@@ -38,10 +42,6 @@ export async function POST(req: Request) {
     } = Email.safeParse(body);
     if (!zodSuccess)
       return Response.json({ error: zodError?.message }, { status: 400 });
-
-    if (config.email.endsWith("@example.com")) {
-      return Response.json({ id: "demo-message" });
-    }
 
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { data: resendData, error: resendError } = await resend.emails.send({

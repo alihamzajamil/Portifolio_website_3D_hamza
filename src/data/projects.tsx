@@ -2,6 +2,7 @@ import AceTernityLogo from "@/components/logos/aceternity";
 import SlideShow from "@/components/slide-show";
 import { Button } from "@/components/ui/button";
 import { TypographyH3, TypographyP } from "@/components/ui/typography";
+import { config } from "@/data/config";
 import { ArrowUpRight, ExternalLink, Link2, MoveUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -645,9 +646,12 @@ const projects: Project[] = [
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            An MSc project classifying written NHS patient feedback with
-            natural language processing.
+            My MSc Data Analytics dissertation used natural language processing
+            and machine learning to classify written NHS patient feedback.
           </TypographyP>
+          <p className="mt-2 text-center font-mono text-sm text-muted-foreground">
+            London Metropolitan University · Feb 2026 – May 2026
+          </p>
           <TypographyP className="font-mono ">
             Using 1,998 Care Opinion feedback records, the project asks two
             questions: can a model tell whether a comment is positive,
@@ -757,8 +761,8 @@ const projects: Project[] = [
     title: "My Portfolio",
     src: "/assets/projects-screenshots/portfolio/landing.png",
     screenshots: ["1.png"],
-    live: "#",
-    github: "https://github.com/alihamzajamil/Portifolio_website_3D",
+    live: config.site || "#",
+    github: config.github.repoUrl,
     skills: {
       frontend: [
         PROJECT_SKILLS.ts,

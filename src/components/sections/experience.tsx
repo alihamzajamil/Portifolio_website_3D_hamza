@@ -1,4 +1,4 @@
-import { EXPERIENCE, SkillNames, SKILLS } from "@/data/constants";
+import { EXPERIENCE, SKILLS, type Experience } from "@/data/constants";
 import { SectionHeader } from "./section-header";
 import { Badge } from "../ui/badge";
 import { cn } from "@/lib/utils";
@@ -10,13 +10,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 const ExperienceSection = () => {
   return (
     <SectionWrapper
-      className="flex flex-col items-center justify-center min-h-[120vh] py-20"
+      id="experience"
+      className="flex flex-col items-center justify-center min-h-[120vh] scroll-mt-16 py-20"
     >
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
         <SectionHeader
           id="experience"
           title="Experience"
-          desc="My professional journey."
           className="mb-12 md:mb-20 mt-0"
         />
 
@@ -39,7 +39,7 @@ const ExperienceCard = ({
   experience,
   index,
 }: {
-  experience: (typeof EXPERIENCE)[0];
+  experience: Experience;
   index: number;
 }) => {
   const { isLoading } = usePreloader();
@@ -70,8 +70,13 @@ const ExperienceCard = ({
                 {experience.title}
               </CardTitle>
               <div className="text-base font-medium text-muted-foreground">
-                {experience.company}
+                {[experience.company, experience.employmentType]
+                  .filter(Boolean)
+                  .join(" · ")}
               </div>
+              {experience.location && (
+                <p className="text-sm text-muted-foreground">{experience.location}</p>
+              )}
             </div>
             <ol className="relative flex flex-col gap-2.5 md:items-end">
               {experience.periods.length > 1 && (
@@ -116,14 +121,14 @@ const ExperienceCard = ({
 
           <div className="flex flex-wrap gap-2">
             {experience.skills.map((skillName) => {
-              const skill = SKILLS[skillName as SkillNames];
+              const skill = SKILLS[skillName];
               return (
                 <Badge
                   key={skillName}
                   variant="outline"
                   className="gap-1.5 text-xs font-normal text-muted-foreground bg-secondary/30 border-transparent"
                 >
-                  {/* mono until card hover -> less noise across 10+ logos */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={skill.icon}
                     alt=""

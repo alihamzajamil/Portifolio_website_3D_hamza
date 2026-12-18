@@ -3,6 +3,8 @@ import { config } from "@/data/config";
 import { getBlogPosts } from "@/lib/mdx";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (!config.site) return [];
+
   const posts = getBlogPosts().map((post) => ({
     url: `${config.site}/blogs/${post.slug}`,
     lastModified: new Date(post.metadata.publishedAt),
